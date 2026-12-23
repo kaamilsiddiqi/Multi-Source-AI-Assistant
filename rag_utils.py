@@ -34,14 +34,14 @@ load_dotenv()
 
 google_api_key = os.getenv("GOOGLE_API_KEY")
 model = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     temperature=0.2,
     # max_output_tokens=512,
     google_api_key = google_api_key
 )
 
 summary_model = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",
+    model="gemini-3.5-flash",
     temperature=0.5,
     google_api_key = google_api_key,
     # max_output_tokens=2500
@@ -91,7 +91,7 @@ def create_vectorstore_from_url(url: str, use_selenium: bool = False):
     splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
     texts = splitter.split_text(documents)
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
     vectorstore = FAISS.from_texts(texts, embeddings)
 
     return vectorstore, docs
@@ -135,6 +135,6 @@ def create_vectorstore_from_text(text: str):
     splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)
     docs = splitter.split_text(text)
     wrapped_docs = [Document(page_content=d) for d in docs]
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
     vectorstore = FAISS.from_documents(wrapped_docs, embeddings)
     return vectorstore

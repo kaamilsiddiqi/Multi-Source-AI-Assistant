@@ -30,7 +30,7 @@ def process_pdf(uploaded_file):
 
 # PDF QA
 def build_pdf_qa_chain(docs):
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
     vectorstore = FAISS.from_documents(docs, embedding=embeddings)
     retriever = vectorstore.as_retriever(search_type="similarity", search_kwargs={"k": 3})
 
@@ -47,7 +47,7 @@ Answer:""",
     )
 
     model = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash",
         temperature=0.2,
         # max_output_tokens=600
     )
@@ -73,7 +73,7 @@ Summary:""",
     )
 
     summary_model = ChatGoogleGenerativeAI(
-        model="gemini-2.5-pro",
+        model="gemini-3.5-flash",
         temperature=0.5,
         # max_output_tokens=2500
     )

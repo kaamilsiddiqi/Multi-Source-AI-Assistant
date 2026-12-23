@@ -27,7 +27,7 @@ def process_youtube_video(url: str):
     splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
     texts = splitter.split_text(full_text)
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
     vectorstore = FAISS.from_texts(texts, embedding=embeddings)
 
     return vectorstore, docs

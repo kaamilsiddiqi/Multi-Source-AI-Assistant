@@ -1,5 +1,5 @@
 
-# MiRAG — Multi-input Retrieval-Augmented Generation
+# MiRAG — Multi-input Retrieval-Augmented Generation / Multi-Source-AI-Assistant
 
 **MiRAG** is an interactive, multi-modal application built with Streamlit that leverages Retrieval-Augmented Generation (RAG) to perform question-answering and summarization across various content types:
 
@@ -13,7 +13,6 @@ Built on LangChain, Gemini (Google Generative AI), and FAISS, MiRAG enables user
 ---
 
 ## 🚀 Features
-
 ### 🔹 Web QA (RAG from URLs)
 
 - Extract and embed content from any public URL (JS and non-JS).
